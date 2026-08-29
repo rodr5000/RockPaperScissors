@@ -10,7 +10,17 @@
     <button class="rock">Rock</button>
     <button class="scissors">Scissors</button>
     <script>
-        console.log("Hello World");
+        let btn_Paper = document.querySelector(".paper");
+        btn_Paper.addEventListener("click",() => console.log("paper"));
+
+        let btn_Rock = document.querySelector(".rock");
+        btn_Rock.addEventListener("click",() => console.log("rock"));
+
+        let btn_Scissors = document.querySelector(".Scissors");
+        btn_Scissors.addEventListener("click",() => console.log("Scissors"));
+
+
+
         let choicePC;
 
         let playerChoice;
