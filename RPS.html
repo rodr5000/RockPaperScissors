@@ -30,24 +30,21 @@
         btn_Paper.addEventListener("click",function()
         {
              playerChoice = "paper";
-             alert(PlayRound());
-             score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+             score.textContent = PlayRound();
         });
 
         let btn_Rock = document.querySelector(".rock");
         btn_Rock.addEventListener("click",function()
         {
-             playerChoice = "rock"
-             alert(PlayRound());
-             score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+             playerChoice = "rock";
+             score.textContent = PlayRound();
         });
 
         let btn_Scissors = document.querySelector(".scissors");
         btn_Scissors.addEventListener("click",function()
         { 
-            playerChoice = "scissors"
-            alert(PlayRound());
-            score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+            playerChoice = "scissors";
+            score.textContent = PlayRound();
 
         });
 
@@ -76,6 +73,7 @@
             choicePC = getComputerChoice().toLowerCase();
             let result;
 
+
             if((playerChoice === 'rock' && choicePC === 'paper') ||
               (playerChoice ==='paper' && choicePC ==='scissors') || 
               (playerChoice === 'scissors' && choicePC ==='rock'))
@@ -93,7 +91,30 @@
                 scorePlayer++;
                 result = "you choose: " + playerChoice +" the system choose: "+ choicePC +" therfor you WIN!!! the score is : " + scorePlayer + '-' + scorePC;
               }
+              if (scorePlayer >= 5 || scorePC >= 5) 
+              {
+                return checkScore();
+              }
               return result;
+        }
+        function checkScore()
+        {
+            if(scorePlayer === 5)
+            { 
+                let finnish = "YOU WON THE GAME WITH THE SCORE OF: " +scorePlayer + "-" + scorePC;
+                scorePC = 0;
+                scorePlayer= 0;
+                return finnish;
+
+            }
+            else if(scorePC === 5 )
+            {
+                let finnish = "YOU LOST THE GAME WITH THE SCORE OF: " +scorePlayer+ "-" + scorePC;
+                scorePC = 0;
+                scorePlayer = 0;
+                return finnish;
+
+            }
         }
     </script>
 </body>
