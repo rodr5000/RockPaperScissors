@@ -9,15 +9,10 @@
     <button class="paper">Paper</button>
     <button class="rock">Rock</button>
     <button class="scissors">Scissors</button>
+
+    <div class="score"></div>
     <script>
-        let btn_Paper = document.querySelector(".paper");
-        btn_Paper.addEventListener("click",() => console.log("paper"));
 
-        let btn_Rock = document.querySelector(".rock");
-        btn_Rock.addEventListener("click",() => console.log("rock"));
-
-        let btn_Scissors = document.querySelector(".Scissors");
-        btn_Scissors.addEventListener("click",() => console.log("Scissors"));
 
 
 
@@ -27,8 +22,35 @@
 
         let scorePC = 0;
         let scorePlayer = 0;
+        let score = document.querySelector("div.score");
+        score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+   
 
-        console.log(alert(PlayGame()));
+        let btn_Paper = document.querySelector(".paper");
+        btn_Paper.addEventListener("click",function()
+        {
+             playerChoice = "paper";
+             alert(PlayRound());
+             score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+        });
+
+        let btn_Rock = document.querySelector(".rock");
+        btn_Rock.addEventListener("click",function()
+        {
+             playerChoice = "rock"
+             alert(PlayRound());
+             score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+        });
+
+        let btn_Scissors = document.querySelector(".scissors");
+        btn_Scissors.addEventListener("click",function()
+        { 
+            playerChoice = "scissors"
+            alert(PlayRound());
+            score.textContent = "the score is: " + scorePlayer + "-" + scorePC;
+
+        });
+
 
 
         function getComputerChoice()
@@ -38,7 +60,7 @@
 
             return choices[num]; 
         }
-        function getPlayerChoice()
+        /*function getPlayerChoice()
         {
             let answ = prompt("Choose between Rock Paper or Scissors ");
             while(answ.toLowerCase() != "rock" &&
@@ -48,10 +70,9 @@
                 answ = prompt("please only pick between Rock Paper or Scissors!! ")
             }
             return answ;
-        }
+        }*/
         function PlayRound()
         {
-            playerChoice = getPlayerChoice().toLowerCase();
             choicePC = getComputerChoice().toLowerCase();
             let result;
 
