@@ -6,6 +6,9 @@
     <title>Document</title>
 </head>
 <body>
+    <button class="paper">Paper</button>
+    <button class="rock">Rock</button>
+    <button class="scissors">Scissors</button>
     <script>
         console.log("Hello World");
         let choicePC;
@@ -60,29 +63,6 @@
                 result = "you choose: " + playerChoice +" the system choose: "+ choicePC +" therfor you WIN!!! the score is : " + scorePlayer + '-' + scorePC;
               }
               return result;
-        }
-
-        function PlayGame()
-        {
-            let winner;
-            for(let i = 0; i<=4; i++)
-            {
-                console.log(alert(PlayRound()));
-            }
-            if (scorePC > scorePlayer)
-            {
-                Winner = 'THE WINNER OF THE GAME IS THE SYSTEM!!!🥳🥳🥳'
-            }
-            else if(scorePC === scorePlayer)
-            {
-                Winner = 'THE GAME ENDED IN A DRAW!!!'
-            }
-            else
-            {
-                Winner = 'CONGRUTS YOU WON THE GAME!!!🥳🥳🥳'
-            }
-            return Winner;
-            
         }
     </script>
 </body>
